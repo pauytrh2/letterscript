@@ -18,15 +18,11 @@ fn main() {
     });
 
     let tokens = tokenize(&contents);
-    if args.is_dev {
-        dbg!(&tokens);
-    }
+    if args.is_dev { dbg!(&tokens); }
 
     let mut parser = Parser::new(tokens);
     let parse_tree = parser.parse_program().expect("Error parsing");
-    if args.is_dev {
-        dbg!(&parse_tree);
-    }
+    if args.is_dev { dbg!(&parse_tree); }
 
     let asm_code = to_asm(parse_tree);
 
