@@ -96,12 +96,10 @@ fn match_token<'a, I>(
         "Regards" => {
             tokens.push(make_token(TokenType::Return, None));
 
-            if let Some(next) = words.peek() {
-                if next.ends_with(',') {
-                    words.next();
-                    tokens.push(make_token(TokenType::Comma, None));
-                    *expecting = Expecting::Int;
-                }
+            if let Some(next) = words.peek() && next.ends_with(',') {
+                words.next();
+                tokens.push(make_token(TokenType::Comma, None));
+                *expecting = Expecting::Int;
             }
         }
         _ if core.chars().all(|c| c.is_ascii_digit()) => {
