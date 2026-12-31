@@ -45,6 +45,9 @@ pub fn tokenize<'a>(input: &'a str) -> Vec<Token<'a>> {
         let (core, punctuation) = strip_punctuation(word);
 
         match expecting {
+            Expecting::Nothing => {
+                match_token(core, &mut tokens, &mut expecting, &mut words);
+            }
             Expecting::String => {
                 tokens.push(make_token(TokenType::String, Some(core)));
                 expecting = Expecting::Nothing;
